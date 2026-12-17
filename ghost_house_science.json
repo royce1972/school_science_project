@@ -1,0 +1,224 @@
+{
+  "title": "귀신의 집 탈출: 과학 확인문제",
+  "grade": "중학교 2학년 과학",
+  "description": "오브젝트를 조사하고 과학 문제를 풀어 열쇠와 단서를 모아 귀신의 집을 탈출하세요.",
+  "settings": {
+    "startScene": "foyer",
+    "chaseDurationSeconds": 24,
+    "ambientAudio": true
+  },
+  "items": {
+    "brass_key": {
+      "name": "황동 열쇠",
+      "icon": "🗝️",
+      "description": "현관 옆 작은 서랍에서 찾은 열쇠."
+    },
+    "blue_gem": {
+      "name": "푸른 수정",
+      "icon": "🔷",
+      "description": "상자 안에서 발견한 차가운 수정."
+    },
+    "battery": {
+      "name": "건전지",
+      "icon": "🔋",
+      "description": "손전등에 넣을 수 있을 것 같다."
+    },
+    "flashlight": {
+      "name": "손전등",
+      "icon": "🔦",
+      "description": "어두운 복도에서 길을 비춰 준다."
+    }
+  },
+  "questions": {
+    "drawer": {
+      "title": "서랍의 과학 암호",
+      "situation": "서랍의 자물쇠에 과학 암호가 적혀 있다. 물체를 이루는 작은 입자에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "물질은 입자로 이루어져 있고, 입자는 끊임없이 운동한다.",
+        "입자는 물질의 상태가 바뀌면 완전히 사라진다.",
+        "기체의 입자는 움직이지 않는다."
+      ],
+      "answer": 0,
+      "explanation": "물질은 매우 작은 입자로 이루어져 있으며, 입자는 끊임없이 운동해."
+    },
+    "door": {
+      "title": "잠긴 문 앞의 문제",
+      "situation": "문에 온도계 그림이 새겨져 있다. 일반적으로 물질을 가열할 때 나타나는 변화로 옳은 것은?",
+      "choices": [
+        "입자의 운동이 느려진다.",
+        "입자의 운동이 활발해진다.",
+        "모든 물질의 부피가 반드시 줄어든다."
+      ],
+      "answer": 1,
+      "explanation": "일반적으로 가열하면 입자의 운동이 활발해져. 물질에 따라 부피 변화의 정도는 다를 수 있어."
+    },
+    "chest": {
+      "title": "잠긴 상자의 과학 문제",
+      "situation": "상자에는 전지와 전구 그림이 있다. 전구에 불이 켜지려면 무엇이 필요할까?",
+      "choices": [
+        "전지와 전구를 연결한 닫힌 회로",
+        "전구만 전지 옆에 놓기",
+        "전선 한 가닥을 끊어 두기"
+      ],
+      "answer": 0,
+      "explanation": "전류가 흐르려면 전지, 전구, 전선 등이 연결된 닫힌 회로가 필요해."
+    },
+    "cabinet": {
+      "title": "유리 진열장의 과학 암호",
+      "situation": "유리 안쪽에 빛의 반사에 관한 문장이 보인다. 빛의 반사에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "빛은 거울에서 반사될 수 있다.",
+        "빛은 어떤 물체에서도 항상 같은 방식으로 통과한다.",
+        "반사는 빛이 소리로 바뀌는 현상이다."
+      ],
+      "answer": 0,
+      "explanation": "빛은 거울처럼 매끄러운 면에서 반사되어 규칙적으로 튕겨 나갈 수 있어."
+    }
+  },
+  "scenes": {
+    "foyer": {
+      "name": "으스스한 현관",
+      "description": "낡은 현관문이 뒤에서 쾅 하고 닫혔다. 희미한 달빛 아래 작은 서랍과 잠긴 복도가 보인다.",
+      "objects": [
+        {
+          "id": "drawer",
+          "name": "벽의 작은 서랍",
+          "icon": "🗄️",
+          "action": "quiz",
+          "question": "drawer",
+          "successText": "딸깍! 암호가 풀리며 황동 열쇠를 얻었다.",
+          "gives": [
+            "brass_key"
+          ],
+          "once": true
+        },
+        {
+          "id": "portrait",
+          "name": "눈동자가 움직이는 초상화",
+          "icon": "🖼️",
+          "action": "message",
+          "message": "초상화의 눈이 잠깐 너를 따라온다. 뒷면에는 '빛을 찾아라'라고 쓰여 있다."
+        },
+        {
+          "id": "hall_door",
+          "name": "복도로 가는 잠긴 문",
+          "icon": "🚪",
+          "action": "lockedDoor",
+          "question": "door",
+          "requires": [
+            "brass_key"
+          ],
+          "successText": "문이 열렸다. 복도 저편에서 희미한 발소리가 들린다.",
+          "destination": "hall"
+        }
+      ]
+    },
+    "hall": {
+      "name": "길게 이어진 복도",
+      "description": "벽의 촛불이 바람도 없이 흔들린다. 저편에는 유리 진열장과 어두운 계단이 있다.",
+      "objects": [
+        {
+          "id": "cabinet",
+          "name": "유리 진열장",
+          "icon": "🪟",
+          "action": "quiz",
+          "question": "cabinet",
+          "successText": "진열장 잠금이 풀렸다. 안에서 건전지를 발견했다.",
+          "gives": [
+            "battery"
+          ],
+          "once": true
+        },
+        {
+          "id": "stairs",
+          "name": "지하실 계단",
+          "icon": "🪜",
+          "action": "message",
+          "message": "계단 아래에서 무언가 움직이는 소리가 난다. 지금은 내려갈 수 없을 것 같다."
+        },
+        {
+          "id": "back_door",
+          "name": "현관으로 돌아가기",
+          "icon": "↩️",
+          "action": "move",
+          "destination": "foyer"
+        },
+        {
+          "id": "library_door",
+          "name": "서재로 이어지는 문",
+          "icon": "🚪",
+          "action": "move",
+          "destination": "library"
+        }
+      ]
+    },
+    "library": {
+      "name": "먼지 쌓인 서재",
+      "description": "책들이 바닥에 흩어져 있다. 책상 위에는 손전등이 놓여 있고, 방 한가운데 큰 상자가 있다.",
+      "objects": [
+        {
+          "id": "flashlight",
+          "name": "책상 위 손전등",
+          "icon": "🔦",
+          "action": "pickup",
+          "item": "flashlight",
+          "once": true,
+          "successText": "손전등을 챙겼다. 아직 불은 들어오지 않는다."
+        },
+        {
+          "id": "chest",
+          "name": "잠긴 나무 상자",
+          "icon": "📦",
+          "action": "quiz",
+          "question": "chest",
+          "requires": [
+            "brass_key"
+          ],
+          "successText": "상자가 열렸다. 안에는 푸른 수정이 들어 있다.",
+          "gives": [
+            "blue_gem"
+          ],
+          "once": true
+        },
+        {
+          "id": "books",
+          "name": "낡은 과학책",
+          "icon": "📚",
+          "action": "message",
+          "message": "책갈피에 '전류가 흐르려면 길이 이어져야 한다'고 적혀 있다."
+        },
+        {
+          "id": "basement_door",
+          "name": "지하실로 내려가는 문",
+          "icon": "🕳️",
+          "action": "move",
+          "destination": "basement"
+        }
+      ]
+    },
+    "basement": {
+      "name": "지하실",
+      "description": "차가운 공기가 감돈다. 출구 옆 발전 장치가 희미하게 빛난다. 뒤쪽에서 귀신의 그림자가 나타났다!",
+      "objects": [
+        {
+          "id": "generator",
+          "name": "비상 발전 장치",
+          "icon": "⚡",
+          "action": "message",
+          "message": "푸른 수정과 건전지가 장치의 홈에 꼭 맞을 것 같다."
+        },
+        {
+          "id": "exit",
+          "name": "마지막 출구",
+          "icon": "🚪",
+          "action": "escape",
+          "requires": [
+            "blue_gem",
+            "battery"
+          ],
+          "successText": "발전 장치가 켜지고 출구의 잠금이 풀렸다. 차가운 밤공기를 마시며 탈출에 성공했다!"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>귀신의 집 탈출 | 과학 확인문제</title>
+<style>
+:root{--bg:#090b13;--panel:#151a27;--line:#343d54;--text:#e9edf7;--muted:#9ca8bf;--cyan:#7de5ef;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#20283b 0,#090b13 60%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+header{padding:22px 18px 10px;text-align:center}h1{margin:0;font-size:clamp(23px,4vw,36px);letter-spacing:.06em;text-shadow:0 0 18px #7de5ef55}header p{color:var(--muted);margin:7px 0}
+main{width:min(1050px,94vw);margin:12px auto 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,.8fr);gap:14px}
+.panel{background:linear-gradient(145deg,#171e2d,#101521);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 12px 35px #0007}
+.scene-art{height:205px;border-radius:10px;border:1px solid #45516a;background:linear-gradient(180deg,#151c2c 0%,#24283a 55%,#10131e 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.moon{position:absolute;right:12%;top:18px;width:55px;height:55px;border-radius:50%;background:#d8e7ed;box-shadow:0 0 28px #c8e8ff88}
+.window{position:absolute;left:12%;top:22px;width:88px;height:105px;border:5px solid #65748d;background:linear-gradient(130deg,#293c58,#101a2a);box-shadow:inset 0 0 18px #7de5ef22}
+.window:before,.window:after{content:"";position:absolute;background:#65748d}.window:before{width:4px;height:100%;left:50%}.window:after{height:4px;width:100%;top:50%}
+.floor{position:absolute;bottom:-35px;width:130%;height:90px;background:#080b12;transform:perspective(90px) rotateX(12deg);border-top:2px solid #39435a}
+.scene-symbol{font-size:65px;z-index:1;filter:drop-shadow(0 0 15px #9cefff55)}
+.ghost{position:absolute;z-index:2;font-size:60px;filter:drop-shadow(0 0 20px #b9f7ff);animation:float 1.3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-10px)}}
+.scene-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 6px}.scene-heading h2{margin:0;font-size:22px}.tag{font-size:12px;color:var(--cyan);border:1px solid #47717c;border-radius:20px;padding:4px 9px}
+.description{color:#c4ccdc;line-height:1.65;margin:6px 0 15px}
+.object-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.object{background:#20283a;color:var(--text);border:1px solid #3c4962;border-radius:9px;padding:12px;text-align:left;cursor:pointer;min-height:72px;transition:.15s}
+.object:hover{border-color:var(--cyan);transform:translateY(-2px);background:#273449}.object:disabled{opacity:.42;cursor:default;transform:none}
+.object .ico{font-size:22px;display:block;margin-bottom:5px}.object small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.side h3{margin:0 0 12px;font-size:16px;color:var(--cyan)}.inventory{display:grid;gap:8px;min-height:80px}.item{display:flex;gap:9px;align-items:center;background:#20283a;border-radius:8px;padding:9px;font-size:13px}.item b{font-size:20px}.empty{color:#77839a;font-size:13px}
+.status{margin-top:14px;padding:10px;border-left:3px solid var(--cyan);background:#0d1722;color:#c6d9e5;font-size:13px;line-height:1.5;min-height:48px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nav button,.utility button{background:#29354a;color:#eaf3ff;border:1px solid #485b78;border-radius:8px;padding:9px 12px;cursor:pointer}.nav button:hover,.utility button:hover{border-color:var(--cyan)}
+.utility{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.utility button{font-size:12px;padding:7px 10px}
+.overlay{position:fixed;inset:0;background:#03050bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(560px,100%);background:#171e2d;border:1px solid #53627e;border-radius:14px;padding:22px;box-shadow:0 0 55px #000}.modal h2{margin:0 0 10px}.modal p{line-height:1.6;color:#d0d8e7}.answers{display:grid;gap:9px;margin-top:15px}.answers button{background:#222d41;color:white;border:1px solid #52617a;border-radius:9px;padding:12px;text-align:left;cursor:pointer}.answers button:hover{border-color:var(--cyan)}.answers button:disabled{opacity:.65;cursor:default}
+.feedback{margin-top:14px;padding:12px;border-radius:8px;background:#0d1722;line-height:1.6}.close{margin-top:14px;background:#52617a;color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.chasebar{height:9px;background:#333d50;border-radius:10px;overflow:hidden;margin:12px 0}.chasebar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e4b85e,#ff6576);transition:width .4s}
+#chasePanel{display:none;margin-top:14px;border:1px solid #8d4d62;background:#281722;padding:13px;border-radius:10px}.chase-controls{display:flex;gap:10px;margin-top:10px}.chase-controls button{flex:1;background:#633347;border:1px solid #b96a82;color:white;border-radius:8px;padding:12px;cursor:pointer}
+footer{text-align:center;color:#758198;font-size:12px;padding:0 15px 25px}
+@media(max-width:720px){main{grid-template-columns:1fr}.scene-art{height:170px}.side{order:2}}
+</style>
+</head>
+<body>
+<header><h1>귀신의 집 탈출</h1><p>중학교 2학년 과학 확인문제 × 미스터리 어드벤처</p></header>
+<main>
+<section class="panel">
+  <div class="scene-art" id="art"><div class="moon"></div><div class="window"></div><div class="scene-symbol" id="sceneSymbol">🏚️</div><div class="floor"></div></div>
+  <div class="scene-heading"><h2 id="sceneName">불러오는 중...</h2><span class="tag">탐색 모드</span></div>
+  <p class="description" id="sceneDescription"></p>
+  <div class="object-grid" id="objects"></div>
+  <div id="chasePanel">
+    <b>👻 귀신이 쫓아온다!</b>
+    <p style="margin:6px 0;color:#f1cbd4">빠르게 행동해 안전한 방으로 도망치자. 아래 버튼을 눌러 앞으로 이동해!</p>
+    <div class="chasebar"><span id="chaseProgress"></span></div>
+    <div class="chase-controls"><button id="runBtn">🏃 도망치기</button><button id="hideBtn">🚪 숨을 곳 찾기</button></div>
+    <small id="chaseText">추격을 따돌려야 한다!</small>
+  </div>
+  <div class="nav" id="navigation"></div>
+  <div class="utility"><button id="audioBtn">🔊 배경음 끄기</button><button id="chaseStart">👻 추격 이벤트 시작</button><button id="restartBtn">↻ 처음부터</button></div>
+  <div class="status" id="status">주변을 조사해 단서를 찾아보자.</div>
+</section>
+<aside class="panel side">
+  <h3>🎒 인벤토리</h3><div class="inventory" id="inventory"><div class="empty">아직 획득한 아이템이 없다.</div></div>
+  <div class="status" style="margin-top:16px"><b>탈출 목표</b><br>과학 문제를 풀어 열쇠와 단서를 모으고, 지하실의 출구를 열어라.</div>
+  <h3 style="margin-top:22px">📜 진행 기록</h3><div id="log" class="empty">아직 기록이 없다.</div>
+</aside>
+</main>
+<footer>과학 문제 데이터는 같은 폴더의 <b>ghost_house_science.json</b>에서 불러옵니다. JSON을 수정한 뒤 새로고침하면 반영됩니다.</footer>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle"></h2><p id="modalQuestion"></p><div class="answers" id="answers"></div><div id="feedback" class="feedback" style="display:none"></div><button class="close" id="modalClose" style="display:none">계속하기</button></div></div>
+<script>
+let DATA, scene="foyer", inventory=[], completed={}, visited={}, audioOn=true, audioCtx=null, chaseTimer=null, chaseLeft=24, escaped=false;
+const $=id=>document.getElementById(id);
+const symbols={foyer:"🏚️",hall:"🕯️",library:"📚",basement:"🕸️"};
+function log(msg){$("log").innerHTML=(msg+"<br>"+$("log").innerHTML).slice(0,600)}
+function say(msg){$("status").textContent=msg}
+function has(id){return inventory.includes(id)}
+function render(){
+ if(!DATA)return;
+ const s=DATA.scenes[scene]; $("sceneName").textContent=s.name;$("sceneDescription").textContent=s.description;$("sceneSymbol").textContent=symbols[scene]||"🏚️";
+ $("objects").innerHTML="";
+ s.objects.forEach(o=>{
+   const done=completed[o.id]&&o.once;
+   const b=document.createElement("button");b.className="object";b.disabled=!!done;
+   b.innerHTML=`<span class="ico">${o.icon}</span>${o.name}<small>${done?"이미 조사함":"조사하기"}</small>`;
+   b.onclick=()=>interact(o);$("objects").appendChild(b);
+ });
+ $("inventory").innerHTML=inventory.length?inventory.map(id=>{let i=DATA.items[id];return `<div class="item"><b>${i.icon}</b><span><strong>${i.name}</strong><br><small>${i.description}</small></span></div>`}).join(""):'<div class="empty">아직 획득한 아이템이 없다.</div>';
+ $("navigation").innerHTML="";
+ const destinations=Object.keys(DATA.scenes).filter(id=>visited[id]&&id!==scene);
+ destinations.forEach(id=>{let b=document.createElement("button");b.textContent="↪ "+DATA.scenes[id].name;b.onclick=()=>move(id);$("navigation").appendChild(b)});
+}
+function move(to){if(!DATA.scenes[to])return;scene=to;visited[to]=true;render();say(DATA.scenes[to].name+"에 도착했다.");if(to==="library"&&!completed.ghostIntro){completed.ghostIntro=true;setTimeout(startChase,900)}if(to==="basement"&&!completed.basementChase){completed.basementChase=true;setTimeout(startChase,700)}}
+function interact(o){
+ if(o.requires&&!o.requires.every(has)){say("아직 필요한 아이템이 부족하다: "+o.requires.filter(x=>!has(x)).map(x=>DATA.items[x].name).join(", "));return}
+ if(o.action==="message"){say(o.message);log(o.name+" 조사");return}
+ if(o.action==="move"){move(o.destination);return}
+ if(o.action==="pickup"){if(o.once&&completed[o.id])return;give(o.item);completed[o.id]=true;say(o.successText);render();return}
+ if(o.action==="quiz"){openQuiz(o);return}
+ if(o.action==="lockedDoor"){openQuiz(o);return}
+ if(o.action==="escape"){escaped=true;say(o.successText);log("탈출 성공!");$("sceneSymbol").textContent="🌅";$("sceneDescription").textContent=o.successText;$("objects").innerHTML="<h3>🎉 탈출 성공!</h3><p>귀신의 집에서 무사히 빠져나왔다.</p>";$("chasePanel").style.display="none";stopChase();return}
+}
+function give(id){if(!has(id)){inventory.push(id);log(DATA.items[id].name+" 획득")}}
+function openQuiz(o){
+ const q=DATA.questions[o.question];$("modalTitle").textContent=q.title;$("modalQuestion").textContent=q.situation;$("answers").innerHTML="";$("feedback").style.display="none";$("modalClose").style.display="none";
+ q.choices.forEach((choice,i)=>{let b=document.createElement("button");b.textContent=(i+1)+". "+choice;b.onclick=()=>{[...$("answers").children].forEach(x=>x.disabled=true);let ok=i===q.answer;$("feedback").style.display="block";$("feedback").innerHTML=(ok?"<b style='color:#91edc0'>정답! 잠금이 해제되었다.</b>":"<b style='color:#ff9aa6'>아쉽지만 정답이 아니야.</b>")+"<br>"+q.explanation;if(ok){completed[o.id]=true;(o.gives||[]).forEach(give);say(o.successText||"문제가 해결되었다.");log(q.title+" 정답");if(o.action==="lockedDoor")move(o.destination);else render()}else{say("해설을 확인하고 다시 도전해 보자.");log(q.title+" 오답")} $("modalClose").style.display="inline-block"};$("answers").appendChild(b)});
+ $("overlay").style.display="flex";
+}
+$("modalClose").onclick=()=>$("overlay").style.display="none";
+function startChase(){
+ if(escaped||chaseTimer)return;
+ $("chasePanel").style.display="block";chaseLeft=24;$("chaseProgress").style.width="100%";$("chaseText").textContent="귀신이 가까워진다!";$("sceneSymbol").textContent="👻";
+ say("발소리가 점점 가까워진다! 도망쳐야 한다.");sound(110,0.18);
+ chaseTimer=setInterval(()=>{chaseLeft--; $("chaseProgress").style.width=(chaseLeft/24*100)+"%";if(chaseLeft<=0){stopChase();$("chaseText").textContent="귀신에게 길을 막혔다. 안전한 현관으로 되돌아왔다.";scene="foyer";render();$("chasePanel").style.display="none";say("추격을 피하지 못했지만 무사히 현관으로 돌아왔다. 다시 준비해 보자.");sound(75,.5)}},1000);
+}
+function stopChase(){if(chaseTimer){clearInterval(chaseTimer);chaseTimer=null}}
+$("runBtn").onclick=()=>{if(!chaseTimer)return;chaseLeft=Math.max(0,chaseLeft-5);sound(260,.08);$("chaseText").textContent="복도를 빠르게 달렸다!";if(chaseLeft<=0)winChase()};
+$("hideBtn").onclick=()=>{if(!chaseTimer)return;if(has("flashlight")){winChase()}else{chaseLeft=Math.max(0,chaseLeft-3);$("chaseText").textContent="숨을 곳을 찾았지만 손전등이 없어 오래 버티기 어렵다.";sound(90,.12)}};
+function winChase(){stopChase();$("chasePanel").style.display="none";$("sceneSymbol").textContent=symbols[scene]||"🏚️";say("귀신을 따돌렸다! 잠시 안전해졌다.");log("추격 회피 성공");}
+function sound(freq=130,duration=.25){if(!audioOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}}
+function ambient(){if(!audioOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=48;g.gain.value=.012;o.connect(g);g.connect(audioCtx.destination);o.start();window.ambientOsc=o;window.ambientGain=g}catch(e){}}
+function toggleAudio(){audioOn=!audioOn;if(window.ambientOsc){try{window.ambientOsc.stop()}catch(e){}window.ambientOsc=null} $("audioBtn").textContent=audioOn?"🔊 배경음 끄기":"🔇 배경음 켜기";if(audioOn)ambient();say(audioOn?"배경음이 켜졌다.":"배경음이 꺼졌다.")}
+$("audioBtn").onclick=toggleAudio;$("chaseStart").onclick=startChase;
+$("restartBtn").onclick=()=>{stopChase();scene="foyer";inventory=[];completed={};visited={foyer:true};escaped=false;$("chasePanel").style.display="none";$("overlay").style.display="none";render();say("처음부터 다시 시작한다.");log("새 게임 시작")};
+async function init(){try{const r=await fetch("ghost_house_science.json");if(!r.ok)throw Error("JSON 파일을 찾을 수 없습니다.");DATA=await r.json();visited.foyer=true;render();say("현관에 도착했다. 서랍을 조사해 첫 번째 열쇠를 찾아보자.");if(DATA.settings.ambientAudio)ambient()}catch(e){$("sceneName").textContent="데이터 파일을 불러오지 못했습니다";$("sceneDescription").textContent="HTML과 ghost_house_science.json 파일을 같은 폴더에 두고 로컬 서버로 실행하세요. 자세한 방법은 안내문을 확인하세요.";say(e.message)}}
+init();
+</script>
+</body></html>
